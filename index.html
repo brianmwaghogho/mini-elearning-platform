@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-Learning Platform</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    h1, h2 {
+      margin: 0.5rem 0;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-around;
+      padding: 2rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Login/Signup box */
+    .auth-box {
+      width: 300px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    input {
+      width: 90%;
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      margin-top: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #3498db;
+      color: white;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .course-list, .course-detail {
+      width: 45%;
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .course {
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      background: #ecf0f1;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .course:hover {
+      background: #dcdde1;
+      transform: scale(1.02);
+    }
+
+    .completed {
+      background: #2ecc71 !important;
+    }
+
+    .logout-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #e74c3c;
+    }
+
+    .logout-btn:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Mini E-Learning Platform</h1>
+    <button class="logout-btn hidden" onclick="logout()">Logout</button>
+  </header>
+
+  <!-- Login/Signup Section -->
+  <div id="authSection" class="auth-box">
+    <h2 id="authTitle">Login</h2>
+    <input type="text" id="username" placeholder="Enter username" required>
+    <input type="password" id="password" placeholder="Enter password" required>
+    <button onclick="handleAuth()">Login</button>
+    <p id="toggleAuth">
+      Don’t have an account? <a href="#" onclick="switchAuth()">Sign up</a>
+    </p>
+  </div>
+
+  <!-- Courses Section -->
+  <div id="platformSection" class="container hidden">
+    <div class="course-list">
+      <h2>Available Courses</h2>
+      <div id="courses"></div>
+    </div>
+
+    <div class="course-detail">
+      <h2>Course Details</h2>
+      <div id="courseDetail">Select a course to view details.</div>
+    </div>
+  </div>
+
+  <script>
+    // --- Course Data ---
+    const courses = [
+      { id: 1, title: "HTML Basics", lessons: ["Introduction", "Tags & Elements", "Forms"], completed: false },
+      { id: 2, title: "CSS Fundamentals", lessons: ["Selectors", "Box Model", "Flexbox"], completed: false },
+      { id: 3, title: "JavaScript Essentials", lessons: ["Variables", "Functions", "DOM Manipulation"], completed: false }
+    ];
+
+    const authSection = document.getElementById("authSection");
+    const platformSection = document.getElementById("platformSection");
+    const authTitle = document.getElementById("authTitle");
+    const coursesContainer = document.getElementById("courses");
+    const courseDetailContainer = document.getElementById("courseDetail");
+    const logoutBtn = document.querySelector(".logout-btn");
+
+    let isLogin = true; // toggle between login/signup
+
+    // --- Display Courses ---
+    function displayCourses() {
+      coursesContainer.innerHTML = "";
+      courses.forEach(course => {
+        const div = document.createElement("div");
+        div.classList.add("course");
+        div.textContent = course.title + (course.completed ? " ✅" : "");
+        div.onclick = () => showCourseDetail(course.id);
+        coursesContainer.appendChild(div);
+      });
+    }
+
+    // --- Show Course Details ---
+    function showCourseDetail(id) {
+      const course = courses.find(c => c.id === id);
+      courseDetailContainer.innerHTML = `
+        <h3>${course.title}</h3>
+        <ul>
+          ${course.lessons.map(lesson => `<li>${lesson}</li>`).join("")}
+        </ul>
+        <button onclick="markCompleted(${course.id})" class="${course.completed ? 'completed' : ''}">
+          ${course.completed ? "Completed 🎉" : "Mark as Completed"}
+        </button>
+      `;
+    }
+
+    // --- Mark as Completed ---
+    function markCompleted(id) {
+      const course = courses.find(c => c.id === id);
+      course.completed = true;
+      displayCourses();
+      showCourseDetail(id);
+    }
+
+    // --- Authentication ---
+    function handleAuth() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!username || !password) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      if (isLogin) {
+        // LOGIN
+        const savedUser = JSON.parse(localStorage.getItem("user"));
+        if (savedUser && savedUser.username === username && savedUser.password === password) {
+          alert("Login successful ✅");
+          authSection.classList.add("hidden");
+          platformSection.classList.remove("hidden");
+          logoutBtn.classList.remove("hidden");
+          displayCourses();
+        } else {
+          alert("Invalid username or password ❌");
+        }
+      } else {
+        // SIGNUP
+        localStorage.setItem("user", JSON.stringify({ username, password }));
+        alert("Signup successful! 🎉 You can now log in.");
+        switchAuth(); // go back to login mode
+      }
+    }
+
+    // --- Switch Login/Signup ---
+    function switchAuth() {
+      isLogin = !isLogin;
+      if (isLogin) {
+        authTitle.textContent = "Login";
+        document.querySelector("#toggleAuth").innerHTML = 
+          `Don’t have an account? <a href="#" onclick="switchAuth()">Sign up</a>`;
+      } else {
+        authTitle.textContent = "Sign Up";
+        document.querySelector("#toggleAuth").innerHTML = 
+          `Already have an account? <a href="#" onclick="switchAuth()">Login</a>`;
+      }
+    }
+
+    // --- Logout ---
+    function logout() {
+      authSection.classList.remove("hidden");
+      platformSection.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+    }
+  </script>
+</body>
+</html>
