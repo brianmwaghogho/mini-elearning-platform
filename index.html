@@ -3,242 +3,267 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini E-Learning Platform</title>
+  <title>Mini E-Learning Platform | VibeCoding Week 1</title>
+
+  <!-- Internal CSS styling -->
   <style>
+    /* ====== BASIC PAGE STYLES ====== */
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      background: #f5f7fa;
-      color: #333;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
     header {
-      background: #2c3e50;
-      color: white;
-      padding: 1rem;
       text-align: center;
+      padding: 100px 20px 60px;
     }
 
-    h1, h2 {
-      margin: 0.5rem 0;
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
     }
 
-    .container {
-      display: flex;
-      justify-content: space-around;
-      padding: 2rem;
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
     }
 
-    .hidden {
-      display: none;
-    }
-
-    /* Login/Signup box */
-    .auth-box {
-      width: 300px;
-      margin: 3rem auto;
-      padding: 2rem;
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      text-align: center;
-    }
-
-    input {
-      width: 90%;
-      padding: 0.5rem;
-      margin: 0.5rem 0;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-    }
-
-    button {
-      padding: 0.5rem 1rem;
-      margin-top: 1rem;
+    /* ====== BUTTON STYLING ====== */
+    .btn {
+      background-color: #fff;
+      color: #3b82f6;
       border: none;
-      border-radius: 6px;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
       cursor: pointer;
-      background: #3498db;
-      color: white;
-      font-size: 1rem;
-      transition: 0.3s;
+      transition: all 0.3s ease;
     }
 
-    button:hover {
-      background: #2980b9;
+    .btn:hover {
+      background-color: #3b82f6;
+      color: #fff;
+      transform: scale(1.05);
     }
 
-    .course-list, .course-detail {
-      width: 45%;
-      background: white;
-      border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    /* ====== PROGRESS BAR ====== */
+    .progress-section {
+      text-align: center;
+      margin: 40px 20px;
     }
 
-    .course {
-      padding: 0.8rem;
-      margin: 0.5rem 0;
-      background: #ecf0f1;
-      border-radius: 6px;
+    .progress-bar {
+      width: 80%;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #22d3ee;
+      border-radius: 10px;
+      transition: width 0.6s ease;
+    }
+
+    /* ====== COURSE LIST SECTION ====== */
+    .course-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .course-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      width: 300px;
+      padding: 20px;
+      transition: all 0.4s ease;
       cursor: pointer;
-      transition: 0.3s;
+      overflow: hidden;
+      position: relative;
     }
 
-    .course:hover {
-      background: #dcdde1;
-      transform: scale(1.02);
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .course-card h3 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      color: #fff;
+    }
+
+    .details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.6s ease;
+    }
+
+    .course-card.active .details {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    ul {
+      text-align: left;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul li::before {
+      content: "• ";
+      color: #22d3ee;
+    }
+
+    .complete-btn {
+      background-color: #22d3ee;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .complete-btn:hover {
+      background-color: #14b8a6;
     }
 
     .completed {
-      background: #2ecc71 !important;
+      border: 2px solid #22d3ee;
+      background-color: rgba(255, 255, 255, 0.15);
     }
 
-    .logout-btn {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      background: #e74c3c;
+    /* ====== FOOTER ====== */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      color: #ddd;
     }
 
-    .logout-btn:hover {
-      background: #c0392b;
+    footer span {
+      color: #22d3ee;
     }
   </style>
 </head>
+
 <body>
+
+  <!-- ====== HERO SECTION ====== -->
   <header>
-    <h1>📚 Mini E-Learning Platform</h1>
-    <button class="logout-btn hidden" onclick="logout()">Logout</button>
+    <h1>Mini E-Learning Platform</h1>
+    <p>by <strong>Brian Mwaghogho</strong>, Mount Kenya University<br>
+      VibeCoding Week 1 Assignment</p>
+    <button class="btn" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+      Start Learning
+    </button>
   </header>
 
-  <!-- Login/Signup Section -->
-  <div id="authSection" class="auth-box">
-    <h2 id="authTitle">Login</h2>
-    <input type="text" id="username" placeholder="Enter username" required>
-    <input type="password" id="password" placeholder="Enter password" required>
-    <button onclick="handleAuth()">Login</button>
-    <p id="toggleAuth">
-      Don’t have an account? <a href="#" onclick="switchAuth()">Sign up</a>
-    </p>
-  </div>
-
-  <!-- Courses Section -->
-  <div id="platformSection" class="container hidden">
-    <div class="course-list">
-      <h2>Available Courses</h2>
-      <div id="courses"></div>
+  <!-- ====== PROGRESS TRACKER ====== -->
+  <section class="progress-section">
+    <h2>Your Progress</h2>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress"></div>
     </div>
+  </section>
 
-    <div class="course-detail">
-      <h2>Course Details</h2>
-      <div id="courseDetail">Select a course to view details.</div>
-    </div>
-  </div>
-
-  <script>
-    // --- Course Data ---
-    const courses = [
-      { id: 1, title: "HTML Basics", lessons: ["Introduction", "Tags & Elements", "Forms"], completed: false },
-      { id: 2, title: "CSS Fundamentals", lessons: ["Selectors", "Box Model", "Flexbox"], completed: false },
-      { id: 3, title: "JavaScript Essentials", lessons: ["Variables", "Functions", "DOM Manipulation"], completed: false }
-    ];
-
-    const authSection = document.getElementById("authSection");
-    const platformSection = document.getElementById("platformSection");
-    const authTitle = document.getElementById("authTitle");
-    const coursesContainer = document.getElementById("courses");
-    const courseDetailContainer = document.getElementById("courseDetail");
-    const logoutBtn = document.querySelector(".logout-btn");
-
-    let isLogin = true; // toggle between login/signup
-
-    // --- Display Courses ---
-    function displayCourses() {
-      coursesContainer.innerHTML = "";
-      courses.forEach(course => {
-        const div = document.createElement("div");
-        div.classList.add("course");
-        div.textContent = course.title + (course.completed ? " ✅" : "");
-        div.onclick = () => showCourseDetail(course.id);
-        coursesContainer.appendChild(div);
-      });
-    }
-
-    // --- Show Course Details ---
-    function showCourseDetail(id) {
-      const course = courses.find(c => c.id === id);
-      courseDetailContainer.innerHTML = `
-        <h3>${course.title}</h3>
+  <!-- ====== COURSES SECTION ====== -->
+  <section class="course-section" id="courses">
+    <!-- Course 1 -->
+    <div class="course-card" onclick="toggleDetails(this)">
+      <h3>Web Development Basics</h3>
+      <p>Learn how websites are built with HTML, CSS, and JavaScript.</p>
+      <div class="details">
         <ul>
-          ${course.lessons.map(lesson => `<li>${lesson}</li>`).join("")}
+          <li>HTML Introduction</li>
+          <li>CSS Styling</li>
+          <li>JavaScript Overview</li>
         </ul>
-        <button onclick="markCompleted(${course.id})" class="${course.completed ? 'completed' : ''}">
-          ${course.completed ? "Completed 🎉" : "Mark as Completed"}
-        </button>
-      `;
+        <button class="complete-btn" onclick="markCompleted(event, this)">Mark as Completed</button>
+      </div>
+    </div>
+
+    <!-- Course 2 -->
+    <div class="course-card" onclick="toggleDetails(this)">
+      <h3>Graphic Design Essentials</h3>
+      <p>Understand the principles of creative design and visual art.</p>
+      <div class="details">
+        <ul>
+          <li>Color Theory</li>
+          <li>Typography</li>
+          <li>Practical Design Project</li>
+        </ul>
+        <button class="complete-btn" onclick="markCompleted(event, this)">Mark as Completed</button>
+      </div>
+    </div>
+
+    <!-- Course 3 -->
+    <div class="course-card" onclick="toggleDetails(this)">
+      <h3>Digital Communication</h3>
+      <p>Master online communication and storytelling strategies.</p>
+      <div class="details">
+        <ul>
+          <li>Social Media Strategy</li>
+          <li>Visual Storytelling</li>
+          <li>Final Presentation</li>
+        </ul>
+        <button class="complete-btn" onclick="markCompleted(event, this)">Mark as Completed</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    © 2025 <span>Brian Mwaghogho</span> – All Rights Reserved
+  </footer>
+
+  <!-- ====== INTERNAL JAVASCRIPT ====== -->
+  <script>
+    /* Smooth expand on click */
+    function toggleDetails(card) {
+      card.classList.toggle("active");
     }
 
-    // --- Mark as Completed ---
-    function markCompleted(id) {
-      const course = courses.find(c => c.id === id);
-      course.completed = true;
-      displayCourses();
-      showCourseDetail(id);
-    }
+    /* Track course completion */
+    let completedCourses = 0;
+    const totalCourses = 3;
 
-    // --- Authentication ---
-    function handleAuth() {
-      const username = document.getElementById("username").value.trim();
-      const password = document.getElementById("password").value.trim();
+    function markCompleted(event, btn) {
+      event.stopPropagation(); // prevent toggle when clicking button
+      const card = btn.closest(".course-card");
 
-      if (!username || !password) {
-        alert("Please fill in all fields!");
-        return;
+      if (!card.classList.contains("completed")) {
+        card.classList.add("completed");
+        btn.textContent = "Completed";
+        btn.disabled = true;
+        completedCourses++;
+        updateProgress();
       }
-
-      if (isLogin) {
-        // LOGIN
-        const savedUser = JSON.parse(localStorage.getItem("user"));
-        if (savedUser && savedUser.username === username && savedUser.password === password) {
-          alert("Login successful ✅");
-          authSection.classList.add("hidden");
-          platformSection.classList.remove("hidden");
-          logoutBtn.classList.remove("hidden");
-          displayCourses();
-        } else {
-          alert("Invalid username or password ❌");
-        }
-      } else {
-        // SIGNUP
-        localStorage.setItem("user", JSON.stringify({ username, password }));
-        alert("Signup successful! 🎉 You can now log in.");
-        switchAuth(); // go back to login mode
-      }
     }
 
-    // --- Switch Login/Signup ---
-    function switchAuth() {
-      isLogin = !isLogin;
-      if (isLogin) {
-        authTitle.textContent = "Login";
-        document.querySelector("#toggleAuth").innerHTML = 
-          `Don’t have an account? <a href="#" onclick="switchAuth()">Sign up</a>`;
-      } else {
-        authTitle.textContent = "Sign Up";
-        document.querySelector("#toggleAuth").innerHTML = 
-          `Already have an account? <a href="#" onclick="switchAuth()">Login</a>`;
-      }
-    }
-
-    // --- Logout ---
-    function logout() {
-      authSection.classList.remove("hidden");
-      platformSection.classList.add("hidden");
-      logoutBtn.classList.add("hidden");
-      document.getElementById("username").value = "";
-      document.getElementById("password").value = "";
+    /* Update progress bar */
+    function updateProgress() {
+      const percent = (completedCourses / totalCourses) * 100;
+      document.getElementById("progress").style.width = percent + "%";
     }
   </script>
+
 </body>
 </html>
